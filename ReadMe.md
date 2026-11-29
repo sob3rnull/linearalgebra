@@ -1,147 +1,52 @@
-# Hill Cipher Project (Text, Image, Audio)
+# Hill cipher learning suite
 
-This project demonstrates **Hill Cipher encryption and decryption** using **linear algebra** in Python.  
-It supports three different modes:
-1. **Text-based encryption/decryption**
-2. **Image-based encryption/decryption**
-3. **Audio-based encryption/decryption (Normal WAV + Morse code)**
+A Python/Tkinter educational Hill-cipher suite with text, image and WAV/Morse demonstrations.
 
----
+**Status:** Learning repository. Source reviewed on 29 November 2026 at `8ed7820bad3d`. This status does not imply production readiness.
 
-## 🔹 Features
-- Implements **Hill Cipher** using matrix operations (`numpy`).
-- **Text mode**: Encrypt/decrypt strings using a given key matrix.
-- **Image mode**: Encrypt/decrypt grayscale images (pixel-based Hill cipher).
-- **Audio mode**: 
-  - Encrypt/decrypt `.wav` audio files (sample-based Hill cipher).
-  - Encrypt Morse code derived from text messages.
+[Architecture](docs/architecture.md) · [Development log](docs/development-log.md) · [Design decisions](docs/design-decisions.md) · [Security](docs/security.md) · [Earlier project reference](docs/project-reference.md)
 
----
+## What is implemented
 
-## 🔹 Project Structure
+| Location | Responsibility |
+|---|---|
+| [main.py](main.py) | Tkinter launcher |
+| [hill/text_cipher.py](hill/text_cipher.py) | Text cipher interface and operations |
+| [hill/image_cipher.py](hill/image_cipher.py) | Image transformation |
+| [hill/audio_cipher.py](hill/audio_cipher.py) | Audio operations |
+| [utils/matrix_utils.py](utils/matrix_utils.py) | Matrix helpers |
+| [requirements.txt](requirements.txt) | Python dependencies |
 
-linearalgebra/
-│── hill/
-│ ├── text_cipher.py # Hill Cipher for text
-│ ├── image_cipher.py # Hill Cipher for images
-│ └── audio_cipher.py # Hill Cipher for audio (normal + morse)
-│── utils/
-│ ├── matrix_utils.py # modular inverse, matrix ops
-│ └── morse_utils.py # morse encode/decode helpers
-│── main.py # Entry point (menu)
-│── requirements.txt
-│── README.md
+**Stack:** Python, Tkinter, NumPy, SciPy, Pillow, imageio, matplotlib.
 
+## Setup and run
 
-## 🔹 Installation
+Commands below start in the repository root unless an explicit directory change is shown.
 
-Clone the repository and install dependencies:
+Requires a desktop Python environment with Tkinter. Keep input files separate from generated outputs. The dependency file is unpinned.
 
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python main.py
+```
 
-git clone https://github.com/ZweZwe712/linearalgebra.git
-cd linearalgebra
-pip install -r requirements.txt
-🔹 Usage
-Run the project:
+## Verification
 
-bash
-Copy
-Edit
-python main.py
-Select mode:
+No automated tests were tracked on the inspected default branch. A meaningful manual check compares original and decoded data exactly, including odd dimensions and key invertibility.
 
-mathematica
-Copy
-Edit
-========================================
-   Hill Cipher Project - Multi Mode
-========================================
-Choose an option:
-1. Text Mode
-2. Image Mode
-3. Audio Mode
-0. Exit
-🔸 Text Mode
-Enter a string.
+Runtime tests were not rerun for this repository during the documentation audit. Commands and source paths were checked against the snapshot; environment-dependent behavior remains unverified.
 
-Program will encrypt and decrypt using a 2x2 key matrix.
+## Known limitations
 
-Example:
+- The existing README says terminal menu and lists a GUI as future work, while main.py already launches Tkinter.
+- The UI's 'maximum security' description is unsupported; present this as a classical-cipher exercise.
+- Generated audio and bytecode are tracked. No modern security guarantee should be inferred.
 
-Enter a message: HELLO
-Encrypted: MFNCZ
-Decrypted: HELLOX
-🔸 Image Mode
-Provide an image filename (e.g., example.png).
+## Proposed next step
 
-Produces:
+Add exact round-trip and invalid-key tests; keep the scope educational.
 
-example-encoded.png
+## License
 
-example-decoded.png
-
-🔸 Audio Mode
-Option 1 (Normal WAV):
-
-Provide a .wav file.
-
-Produces encrypted.wav and decrypted.wav.
-
-Option 2 (Morse Code):
-
-Enter text message.
-
-Displays Morse code and encrypts/decrypts it with Hill cipher.
-
-🔹 Team Workflow (GitHub)
-Create a GitHub repo, add collaborators.
-
-Each member creates a feature branch:
-
-text-mode
-
-image-mode
-
-audio-mode
-
-Push changes and open Pull Requests.
-
-Merge into main branch after review.
-
-🔹 Future Improvements
-Extend to color images (RGB channels).
-
-Add support for audio playback after decryption.
-
-Improve Morse code audio synthesis (generate .wav beeps).
-
-Add a GUI (Tkinter or PyQt).
-
-🔹 References
-Original Hill Image Cipher: ilyeshammadi/hill-image-cipher
-
-Linear Algebra concepts from course materials
-
-
-_____________________________________________________________________
----------------------------------------------------------------------
-##FOR MEMBERS##
-Each member should:
-
-# Clone repo
-git clone https://github.com/ZweZwe712/linearalgebra.git
-cd linearalgebra
-
-# Create their own branch for features
-git checkout -b text-mode
-# (make changes)
-git add .
-git commit -m "Added text cipher module"
-git push origin text-mode
-
-
-Then open a Pull Request on GitHub → review → merge into main.
-
-⚡ Tip: Always pull latest changes before working:
-
-git pull origin main
+No project license file is present at the repository root in this snapshot. No new license has been selected; retain all existing third-party notices.
